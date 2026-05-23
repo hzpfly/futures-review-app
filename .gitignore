@@ -1,0 +1,17 @@
+# 测试文件
+test-*.js
+test-report.md
+test-server.js
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 日志
+*.log

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>期货复盘分析助手</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>期货复盘分析助手</h1>
+            <p class="subtitle">系统化复盘，持续改进交易策略</p>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 欢迎页面 -->
+            <div id="welcome-screen" class="screen active">
+                <div class="welcome-card">
+                    <h2>欢迎使用期货复盘分析助手</h2>
+                    <p>本工具将引导你完成每日的期货交易复盘分析，帮助你：</p>
+                    <ul>
+                        <li>系统化记录交易过程和市场观察</li>
+                        <li>自动获取或手动输入行情数据</li>
+                        <li>生成结构化的Markdown复盘报告</li>
+                        <li>积累交易经验，持续优化策略</li>
+                    </ul>
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="startReview()">开始今日复盘</button>
+                        <button class="btn btn-secondary" onclick="showHistory()">查看历史记录</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 复盘问答流程 -->
+            <div id="review-screen" class="screen">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progress-step">第 1 步</span>
+                    <span id="progress-total">共 10 步</span>
+                </div>
+
+                <div class="question-card" id="question-card">
+                    <!-- 动态生成问题内容 -->
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-outline" id="prev-btn" onclick="prevQuestion()" disabled>上一步</button>
+                    <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">下一步</button>
+                </div>
+            </div>
+
+            <!-- 完成页面 -->
+            <div id="complete-screen" class="screen">
+                <div class="complete-card">
+                    <div class="success-icon">✓</div>
+                    <h2>复盘完成！</h2>
+                    <p>你的复盘报告已生成，可以选择以下操作：</p>
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="downloadMarkdown()">下载 Markdown 文件</button>
+                        <button class="btn btn-secondary" onclick="previewMarkdown()">预览报告</button>
+                        <button class="btn btn-outline" onclick="startNewReview()">开始新复盘</button>
+                    </div>
+                </div>
+
+                <!-- Markdown 预览 -->
+                <div id="preview-container" class="preview-container" style="display: none;">
+                    <h3>报告预览</h3>
+                    <div class="markdown-preview" id="markdown-preview"></div>
+                </div>
+            </div>
+
+            <!-- 历史记录页面 -->
+            <div id="history-screen" class="screen">
+                <div class="history-card">
+                    <h2>历史复盘记录</h2>
+                    <div class="history-list" id="history-list">
+                        <!-- 动态生成历史记录 -->
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-outline" onclick="goHome()">返回首页</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>© 2026 期货复盘分析助手 | 为专业交易者设计</p>
+        </footer>
+    </div>
+
+    <!-- API配置弹窗 -->
+    <div id="api-modal" class="modal">
+        <div class="modal-content">
+            <h3>API 配置</h3>
+            <p>配置行情数据API接口（可选）</p>
+            <div class="form-group">
+                <label>API 提供商</label>
+                <select id="api-provider">
+                    <option value="">不使用API（手动输入）</option>
+                    <option value="eastmoney">东方财富</option>
+                    <option value="sina">新浪财经</option>
+                    <option value="custom">自定义API</option>
+                </select>
+            </div>
+            <div class="form-group" id="api-key-group" style="display: none;">
+                <label>API Key</label>
+                <input type="text" id="api-key" placeholder="输入你的API密钥">
+            </div>
+            <div class="form-group" id="api-url-group" style="display: none;">
+                <label>API URL</label>
+                <input type="text" id="api-url" placeholder="输入自定义API地址">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-outline" onclick="closeApiModal()">取消</button>
+                <button class="btn btn-primary" onclick="saveApiConfig()">保存配置</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
